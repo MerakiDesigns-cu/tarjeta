@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-9Ffv00p5Gla3ErkxsC467f5P12mAU49kaek1+p33X0I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-pmkoidgp5SBeJxpxNq11pnp/blF5BtiMT1OWAtCPtU8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi Tarjeta ImpresionA</title>
@@ -178,7 +178,7 @@ const DIAS_INACTIVIDAD = 15;
 const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
 // Valores que pone Código.gs (en la vista previa local se usan los de ejemplo)
-// El código de la clienta llega en la dirección: ...?id=K7QF2M9P
+// El código del cliente llega en la dirección: ...?id=K7QF2M9P
 const params    = new URLSearchParams(location.search);
 const DEMO      = params.has('demo') || location.protocol === 'file:';
 const CODIGO    = DEMO ? 'DEMO1234' : (params.get('id') || '').trim().toUpperCase();
