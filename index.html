@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-9Ffv00p5Gla3ErkxsC467f5P12mAU49kaek1+p33X0I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi Tarjeta ImpresionA</title>
 <meta name="description" content="Tu tarjeta de fidelidad de ImpresionA, un servicio de Meraki Designs.">
@@ -11,7 +13,7 @@
 <link rel="preconnect" href="https://script.googleusercontent.com">
 <!-- La fuente se carga sin bloquear: si Google Fonts tarda o no carga, la tarjeta se ve igual con la fuente del sistema -->
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Quicksand:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<script>(function () { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Quicksand:wght@500;600;700&display=swap'; document.head.appendChild(l); })();</script>
 <style>
 :root {
   --fondo: #E0DEDA;   /* gris hueso */
