@@ -24,7 +24,7 @@
   --hueco: rgba(26,23,27,.07);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--fondo); color: var(--tinta); }
+html, body { margin: 0; background: var(--fondo); color: var(--tinta); overflow-x: hidden; overflow-x: clip; }
 body {
   font-family: "Quicksand", system-ui, sans-serif;
   font-weight: 600; font-size: 15px; line-height: 1.45;   /* texto corrido: Quicksand SemiBold */
@@ -119,6 +119,17 @@ main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding
 .peldano.hecho i { background: var(--rcolor, var(--naranja)); }
 .peldano.aqui i { outline: 3px solid var(--naranja); outline-offset: 2px; }
 .peldano b { display: block; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.escalera { column-gap: 6px; }
+/* Móviles estrechos: nombres de rango más pequeños (cada uno en sus líneas) y la insignia dentro de la tarjeta */
+@media (max-width: 420px) {
+  .peldano b { font-size: 10px; letter-spacing: 0; line-height: 1.15; margin-bottom: 2px; }
+  .peldano { font-size: 10px; }
+  .t-sellos { padding-left: 4px; gap: 6px; }
+  .t-sellos b { font-size: 46px; }
+  .t-sellos span { font-size: 9.5px; letter-spacing: 1px; }
+  .insignia { font-size: 9.5px; letter-spacing: .8px; padding-right: 8px; }
+  .t-pie { gap: 6px; }
+}
 .rango .p-nota { margin-top: 10px; }
 .ventajas { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--linea); list-style: none; display: grid; gap: 6px; font-size: 12.5px; }
 .ventajas li { display: flex; gap: 8px; align-items: flex-start; }
