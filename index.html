@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-QIIPYbUzL26WJiYUGvEmKYDSRbj8Wvgz+1fMBKK6xbk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-/XXdeXfrErC1iPaok2k6OcVBJ3Frh2oKyA1zUAuWO8E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi Tarjeta ImpresionA</title>
@@ -24,11 +24,13 @@
   --hueco: rgba(26,23,27,.07);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--fondo); color: var(--tinta); overflow-x: hidden; overflow-x: clip; }
+html, body { margin: 0; background: var(--fondo); color: var(--tinta); }
+/* Solo en html: si body también lo lleva, se vuelve su propio contenedor de scroll y el desliz se frena en el móvil */
+html { overflow-x: hidden; }
 body {
   font-family: "Quicksand", system-ui, sans-serif;
   font-weight: 600; font-size: 15px; line-height: 1.45;   /* texto corrido: Quicksand SemiBold */
-  min-height: 100vh; overflow-x: hidden;
+  min-height: 100vh;
 }
 b, strong { font-weight: 700; }
 /* Sobre gris hueso, el texto pequeño va en negro: el naranja solo en titulares grandes y formas */
@@ -39,6 +41,8 @@ b, strong { font-weight: 700; }
 
 /* Formas orgánicas de las esquinas */
 body { position: relative; }
+/* Las formas del fondo se recortan en su propia capa: así no ensanchan la página en el móvil */
+.formas { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .forma { position: absolute; border-radius: 50%; background: var(--naranja); pointer-events: none; z-index: 0; }
 .forma-1 { width: 150px; height: 150px; top: -95px; right: -95px; }
 .forma-2 { width: 150px; height: 150px; bottom: -80px; left: -70px; }
@@ -214,6 +218,14 @@ details[open] summary .flecha { transform: rotate(180deg); }
 .coste small { display: block; margin-top: 3px; color: var(--suave); font-weight: 700; }
 .premio.listo .coste b { background: var(--naranja); }
 .premio .btn { padding: 6px 12px; font-size: 12px; margin-top: 4px; }
+.aviso-canje { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 12px 14px; border: 2px solid var(--tinta); border-radius: 14px; background: #fff; font-size: 13px; }
+.aviso-canje > i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--naranja); display: grid; place-items: center; }
+.aviso-canje > i svg { width: 18px; height: 18px; }
+.aviso-canje p { margin: 2px 0 8px; line-height: 1.35; }
+.aviso-canje .fila-botones { display: flex; gap: 8px; flex-wrap: wrap; }
+.aviso-canje .btn { padding: 7px 12px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px; }
+.aviso-canje .btn svg { width: 15px; height: 15px; }
+.anular { display: block; margin: 4px 0 0 auto; background: none; border: 0; padding: 2px 0; font: inherit; font-size: 11px; font-weight: 700; color: var(--suave); text-decoration: underline; cursor: pointer; }
 .sin-premios { font-size: 13px; color: var(--suave); padding: 12px 0; }
 
 /* ===== Invita y gana: código de referidos ===== */
@@ -297,8 +309,8 @@ svg.lin { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: r
 </style>
 </head>
 <body>
-<div class="forma forma-1"></div>
-<div class="forma forma-2"></div>
+<div class="formas" aria-hidden="true"><div class="forma forma-1"></div>
+<div class="forma forma-2"></div></div>
 
 <main>
   <header class="marca">
@@ -487,6 +499,8 @@ function pintar(d) {
   // Canje pendiente: se da por confirmado cuando bajan los sellos en la hoja
   let pendiente = leer(CLAVE_CANJE), confirmado = null;
   if (pendiente && d.sellos < pendiente.sellos) { confirmado = pendiente.premio; borrar(CLAVE_CANJE); pendiente = null; }
+  // Si en 2 días no se confirmó (o es de una versión vieja sin fecha), se olvida: los botones no se quedan bloqueados
+  if (pendiente && !(Date.now() - (pendiente.t || 0) < 2 * 86400000)) { borrar(CLAVE_CANJE); pendiente = null; }
 
   // «Tus sellos» (Daniel, 14/12): solo los sellos estampados, sin apuntar a ningún premio; el cliente elige en la lista.
   // Filas de 7: los sellos que tiene y huecos hasta completar la fila. Desde 28, se ven 27 y «+N».
@@ -615,7 +629,14 @@ function pintar(d) {
   app.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => {
     const s = document.getElementById(b.dataset.abrir); s.open = true; s.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  const activarCanjes = () => app.querySelectorAll('[data-canjear]').forEach(b => b.onclick = () => canjear(consumibles[+b.dataset.canjear]));
+  const activarCanjes = () => {
+    app.querySelectorAll('[data-canjear]').forEach(b => b.onclick = () => canjear(consumibles[+b.dataset.canjear]));
+    app.querySelectorAll('[data-anular]').forEach(b => b.onclick = () => { borrar(CLAVE_CANJE); pintar(datos); });
+    app.querySelectorAll('[data-reenviar]').forEach(b => b.onclick = () => {
+      const p = pendiente && consumibles.find(x => x.nombre === pendiente.premio);
+      if (p) abrirCanje(p);
+    });
+  };
   activarCanjes();
   // Filtros de recompensas: solo se repinta la lista
   app.querySelectorAll('[data-filtro]').forEach(b => b.onclick = () => {
@@ -645,9 +666,13 @@ function pintarPremios(consumibles, pendiente, d) {
   const cats = [...new Set(consumibles.map(catPremio))].sort((a, b) => (orden.indexOf(a) + 1 || 99) - (orden.indexOf(b) + 1 || 99));
   const listos = consumibles.filter(p => p.costo <= d.sellos).length;
   const chip = (k, t) => `<button type="button" class="filtro" data-filtro="${esc(k)}" aria-pressed="${filtroPremios === k}">${t}</button>`;
-  let html = `<div class="filtros" role="group" aria-label="Filtrar recompensas">${chip('todas', 'Todas')}${listos ? chip('listos', `Puedo canjear (${listos})`) : ''}${cats.map(c => chip(c, esc(c))).join('')}</div>`;
+  // Canje enviado y esperando aprobación: aviso arriba de la lista, con reenviar el WhatsApp o anular
+  let html = '';
+  if (pendiente) html += `<div class="aviso-canje" role="status"><i>${ico('regalo')}</i><div><b>Canje en proceso de aprobación</b>
+    <p>Pediste <b>${esc(pendiente.premio)}</b>. Te lo confirmamos por WhatsApp; cuando se apruebe, se descuentan tus sellos.</p>
+    <div class="fila-botones"><button type="button" class="btn" data-reenviar>${logo(LOGO_WA)}Volver a enviar</button><button type="button" class="btn btn-fondo" data-anular>Anular</button></div></div></div>`;
+  html += `<div class="filtros" role="group" aria-label="Filtrar recompensas">${chip('todas', 'Todas')}${listos ? chip('listos', `Puedo canjear (${listos})`) : ''}${cats.map(c => chip(c, esc(c))).join('')}</div>`;
   html += `<div id="lista-premios">${listaPremios(consumibles, pendiente, d, cats)}</div>`;
-  if (pendiente) html += '<p class="nota">Te confirmamos el canje por WhatsApp. Mientras, el resto de premios espera.</p>';
   return html;
 }
 
@@ -655,8 +680,8 @@ function listaPremios(consumibles, pendiente, d, cats) {
   const fila = p => {
     const i = consumibles.indexOf(p), listo = p.costo <= d.sellos, n = p.costo - d.sellos;
     let lado;
-    if (pendiente && pendiente.premio === p.nombre) lado = '<button class="btn" disabled>Enviada</button>';
-    else if (listo) lado = `<b>${p.costo} ${plural(p.costo, 'sello', 'sellos')}</b><br><button class="btn" data-canjear="${i}" ${pendiente ? 'disabled' : ''}>Canjear</button>`;
+    if (pendiente && pendiente.premio === p.nombre) lado = `<b>${p.costo} ${plural(p.costo, 'sello', 'sellos')}</b><br><button class="btn" disabled>Enviada</button><button type="button" class="anular" data-anular>Anular</button>`;
+    else if (listo) lado = `<b>${p.costo} ${plural(p.costo, 'sello', 'sellos')}</b><br><button class="btn" data-canjear="${i}">Canjear</button>`;
     else lado = `<b>${p.costo} ${plural(p.costo, 'sello', 'sellos')}</b><small>${plural(n, 'falta', 'faltan')} ${n}</small>`;
     return `<div class="premio${listo ? ' listo' : ''}"><div class="premio-texto"><div class="premio-nombre">${esc(p.nombre)}</div>${p.descripcion ? `<div class="premio-desc">${esc(p.descripcion)}</div>` : ''}</div><div class="coste">${lado}</div></div>`;
   };
@@ -744,11 +769,14 @@ function mostrarLogro(boton) {
 }
 
 // ===== Canje por WhatsApp prellenado =====
-function canjear(p) {
-  if (!p) return;
+function abrirCanje(p) {
   const texto = `Holaa! Quiero canjear mi premio: ${p.nombre} (${p.costo} sellos). Mi código de tarjeta es ${CODIGO}.`;
   window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank');
-  guardar(CLAVE_CANJE, { premio: p.nombre, sellos: datos.sellos });
+}
+function canjear(p) {
+  if (!p) return;
+  abrirCanje(p);
+  guardar(CLAVE_CANJE, { premio: p.nombre, sellos: datos.sellos, t: Date.now() });
   pintar(datos);
 }
 
