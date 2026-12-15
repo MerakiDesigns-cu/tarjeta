@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-pmkoidgp5SBeJxpxNq11pnp/blF5BtiMT1OWAtCPtU8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-QIIPYbUzL26WJiYUGvEmKYDSRbj8Wvgz+1fMBKK6xbk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi Tarjeta ImpresionA</title>
@@ -43,39 +43,125 @@ body { position: relative; }
 .forma-1 { width: 150px; height: 150px; top: -95px; right: -95px; }
 .forma-2 { width: 150px; height: 150px; bottom: -80px; left: -70px; }
 
-main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 28px 16px 40px; }
+main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding: 28px 18px 32px; }
 
 /* Marca */
-.marca { margin-bottom: 30px; }
-.logo { display: block; width: 250px; max-width: 72%; height: auto; margin: 0 auto; }
+.marca { margin-bottom: 26px; }
+.logo { display: block; width: 210px; max-width: 64%; height: auto; margin: 0 auto; }
 
 /* Bloque esencial */
-.saludo h1 { margin: 0; font-size: 28px; line-height: 1.1; text-transform: uppercase; }
+.saludo h1 { margin: 0; font-size: 26px; line-height: 1.1; text-transform: uppercase; }
 .saludo h1 em { font-style: normal; }
-.mensaje { margin: 6px 0 0; color: var(--suave); }
-.nivel { display: inline-block; margin-top: 14px; padding: 5px 14px; border-radius: 999px; border: 2px solid var(--tinta);
-  font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.nivel-plata { background: var(--naranja); }
-.nivel-oro { background: var(--tinta); color: var(--naranja); }
+.mensaje { margin: 2px 0 0; font-size: 14px; }
+/* ===== La tarjeta (diseño v3, 14/12/2026): cambia con el rango =====
+   Inicial: blanca con un círculo naranja · Bronce: blanca con círculos bronce · Plata: negra con círculos plata
+   · Oro: negra con círculos naranjas, marco naranja y destellos. El sello es el icono de ImpresionA. */
+.tarjeta { --acento: var(--naranja); margin-top: 16px; background: #fff; color: var(--tinta); border: 2px solid var(--tinta); border-radius: 18px;
+  padding: 16px 18px 14px; position: relative; overflow: hidden; min-height: 214px; display: flex; flex-direction: column; }
+.tarjeta > * { position: relative; z-index: 2; }
+.t-circulo { position: absolute !important; z-index: 0 !important; border-radius: 50%; background: var(--acento); }
+.t-c1 { width: 120px; height: 120px; top: -60px; right: -60px; }
+.t-c2 { width: 64px; height: 64px; bottom: -32px; left: -32px; }
+.r1 { --acento: #C98A55; }
+.r2, .r3 { background: var(--tinta); color: var(--fondo); }
+.r2 { --acento: #C9C7C2; }
+.r3::before { content: ""; position: absolute; inset: 6px; border: 2px solid var(--naranja); border-radius: 12px; z-index: 1; pointer-events: none; }
+.t-cab { display: flex; align-items: center; gap: 8px; }
+.t-sello { width: 30px; height: 30px; flex: none; }
+.t-marca { font-weight: 700; font-size: 9.5px; letter-spacing: 1.8px; line-height: 1.25; }
+.t-marca b { display: block; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 1px; }
+.t-nombre { font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 21px; letter-spacing: .5px; margin-top: 12px;
+  text-transform: uppercase; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-lema { font-size: 12px; margin-top: 2px; opacity: .8; }
+/* Número del rango en grande al fondo (I, II, III) y datos de la tarjeta */
+.t-marca-agua { position: absolute !important; z-index: 1 !important; right: -18px; top: 46px; width: 150px; height: 150px; color: var(--acento); opacity: .2;
+  pointer-events: none; transform: rotate(-12deg); }
+.t-marca-agua.lin { stroke-width: 1.6; }
+.r0 .t-marca-agua { opacity: .08; color: var(--tinta); width: 120px; height: 120px; right: -6px; }
+.r3 .t-marca-agua { opacity: .3; }
+/* Medallas: un chip pequeño encima de la insignia (icono + ganadas/total) */
+.t-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: .5px; opacity: .9; }
+.t-chip svg { width: 15px; height: 15px; color: var(--naranja); }
+.t-chip b { font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 13px; }
+.t-derecha { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+/* «Cliente desde» con mes y año, en una etiqueta bajo el lema */
+.t-desde { align-self: flex-start; margin-top: 8px; white-space: nowrap; font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; border: 1.5px dashed currentColor; opacity: .75; }
+.t-avance { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding-left: 24px;font-size: 9.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; }
+.t-avance svg { width: 14px; height: 14px; color: var(--naranja); }
+.t-avance .barrita { flex: 1; height: 5px; border-radius: 5px; position: relative; overflow: hidden; }
+.t-avance .barrita::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .18; }
+.t-avance .barrita b { position: absolute; left: 0; top: 0; bottom: 0; background: var(--naranja); border-radius: 5px; }
+.t-pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: auto; }
+.t-sellos { display: flex; align-items: center; gap: 8px; padding-left: 26px; }
+.t-sellos b { font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 52px; line-height: 1; color: var(--naranja); font-variant-numeric: tabular-nums; }
+.r0 .t-sellos b, .r1 .t-sellos b { color: var(--tinta); }
+.t-sellos span { white-space: nowrap; font-size: 10.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; line-height: 1.2; }
+/* Insignia del rango: un óvalo con tantas marcas como rangos subidos */
+.insignia { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 5px; border-radius: 999px; border: 2px solid currentColor;
+  font-weight: 700; font-size: 10.5px; letter-spacing: 1.3px; text-transform: uppercase; white-space: nowrap; }
+.insignia i { width: 18px; height: 18px; border-radius: 50%; background: var(--acento); display: grid; place-items: center; }
+.insignia i svg { width: 12px; height: 12px; color: var(--tinta); }
+/* Destellos del rango Oro (solo opacidad y escala; quietos si el móvil pide menos movimiento) */
+.destello { position: absolute !important; width: 12px; height: 12px; color: var(--naranja); animation: brilla 2.8s ease-in-out infinite; }
+.destello:nth-of-type(2) { animation-delay: 1.4s; }
+@keyframes brilla { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
 
-.sellos { margin-top: 26px; }
-.sellos-fila { display: flex; align-items: baseline; gap: 10px; }
-.sellos-num { font-size: 68px; line-height: 1; color: var(--naranja); font-variant-numeric: tabular-nums; }
-.sellos-et { font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
-.barra { margin-top: 12px; height: 16px; border-radius: 999px; border: 2px solid var(--tinta); background: var(--hueco); overflow: hidden; }
-.barra i { display: block; height: 100%; background: var(--naranja); border-radius: 999px; transition: width .6s ease; }
-.barra-texto { margin: 8px 0 0; font-size: 14px; }
+/* ===== Tu rango: la escalera de los cuatro rangos, por sellos canjeados ===== */
+.rango { margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px 14px 14px; }
+.rango-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+.escalera { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; }
+.escalera::before, .escalera .lleno { content: ""; position: absolute; top: 15px; left: 12.5%; height: 4px; border-radius: 4px; background: var(--fondo); right: 12.5%; }
+.escalera .lleno { background: var(--naranja); right: auto; width: 0; transition: width .8s ease; }
+.peldano { position: relative; text-align: center; font-size: 11px; line-height: 1.2; }
+.peldano i { width: 34px; height: 34px; margin: 0 auto 5px; border-radius: 50%; border: 2px solid var(--tinta); background: #fff; display: grid; place-items: center; }
+.peldano i svg { width: 18px; height: 18px; }
+.peldano.hecho i { background: var(--rcolor, var(--naranja)); }
+.peldano.aqui i { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.peldano b { display: block; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.rango .p-nota { margin-top: 10px; }
+.ventajas { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--linea); list-style: none; display: grid; gap: 6px; font-size: 12.5px; }
+.ventajas li { display: flex; gap: 8px; align-items: flex-start; }
+.ventajas svg { flex: none; width: 16px; height: 16px; color: var(--naranja); margin-top: 1px; }
 
-.aviso { margin-top: 22px; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px;
-  border: 2px solid var(--tinta); border-radius: 18px; }
+/* ===== Próximo premio: los sellos estampados hacia ese premio (sin tope general) ===== */
+.proximo { margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px 14px; }
+.p-fila { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.p-fila b { text-align: right; }
+.estampas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.estampa { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+.estampa svg { width: 22px; height: 22px; }
+.estampa.puesta { background: var(--naranja); border: 2px solid var(--tinta); animation: estampar .35s cubic-bezier(.3,1.6,.5,1) both; }
+.estampa.hueco { border: 2px dashed var(--linea); color: var(--suave); font-size: 11px; font-weight: 700; }
+.estampa.mas { background: var(--tinta); color: var(--fondo); font-weight: 900; font-size: 12px; }
+/* Top 1 en invitados: banda diagonal en la esquina de la tarjeta y una nota debajo */
+.t-banda { position: absolute !important; z-index: 3 !important; top: 20px; right: -38px; width: 150px; transform: rotate(40deg);
+  background: var(--naranja); color: var(--tinta); border-block: 2px solid var(--tinta); display: flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 3px 0; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 11px; letter-spacing: 1.5px; }
+.r3 .t-banda { background: var(--tinta); color: var(--naranja); border-color: var(--naranja); }
+.t-banda svg { width: 14px; height: 14px; }
+.top-nota { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--naranja); color: var(--tinta); font-size: 13px; line-height: 1.35; }
+.top-nota i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: var(--naranja); display: grid; place-items: center; }
+.top-nota i svg { width: 20px; height: 20px; }
+@keyframes estampar { from { opacity: 0; transform: scale(1.5) rotate(var(--g, 0deg)); } to { opacity: 1; transform: scale(1) rotate(var(--g, 0deg)); } }
+.barra { height: 10px; background: var(--fondo); border-radius: 10px; margin-top: 8px; overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--naranja); border-radius: 10px; transition: width .6s ease; }
+.p-nota { font-size: 12px; margin: 8px 0 0; }
+.proximo .btn { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .destello, .estampa.puesta { animation: none; } .escalera .lleno { transition: none; } }
+
+/* Pedidos y logros (el nivel ya está en la tarjeta). Al tocarlos se abre su sección. */
+.bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.bloque { background: #fff; border-radius: 14px; padding: 12px; text-align: center; font-size: 12px; font-family: inherit; font-weight: 600;
+  color: inherit; border: 0; cursor: pointer; }
+.bloque b { display: block; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 26px; color: var(--naranja); line-height: 1.1; }
+.bloque:focus-visible { outline: 2px solid var(--naranja); outline-offset: 2px; }
+
+.aviso { margin-top: 12px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 2px solid var(--tinta); border-radius: 14px; }
 .aviso.destacado { background: var(--naranja); }
-.aviso-ico { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--tinta);
-  display: flex; align-items: center; justify-content: center; }
-.aviso.destacado .aviso-ico { background: var(--fondo); }
-.aviso-ico svg { width: 18px; height: 18px; }
 .aviso-cuerpo { flex: 1; }
-.aviso-titulo { text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
-.aviso-texto { margin-top: 2px; font-size: 14px; }
+.aviso-titulo { text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+.aviso-texto { margin-top: 2px; font-size: 13px; }
 .aviso-accion { margin-top: 8px; }
 .cerrar { flex: none; background: none; border: 0; font: inherit; font-size: 20px; line-height: 1; padding: 2px 4px; cursor: pointer; color: var(--tinta); }
 
@@ -94,16 +180,41 @@ details[open] summary .flecha { transform: rotate(180deg); }
 .vacio { color: var(--suave); font-size: 14px; margin: 0 0 4px; }
 .nota { color: var(--suave); font-size: 13px; margin: 10px 0 0; }
 
-.premio { display: grid; grid-template-columns: 48px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); }
-.premio:last-child { border-bottom: 0; }
-.costo { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--naranja); display: flex; flex-direction: column;
-  align-items: center; justify-content: center; font-size: 18px; line-height: 1; }
-.costo small { font-family: "Quicksand", system-ui, sans-serif; font-weight: 700; font-size: 8.5px; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
-.costo.perm { border-color: var(--tinta); }
-.costo.perm svg { width: 20px; height: 20px; }
-.premio-nombre { }
-.premio-desc { font-size: 13px; color: var(--suave); }
-.premio-falta { font-size: 12px; color: var(--suave); white-space: nowrap; }
+/* ===== Recompensas: lista compacta por categorías (caben muchas sin agobiar) =====
+   Cada categoría lleva un icono. Las que ya puede canjear van primero, en naranja, con su botón. */
+.recompensas h2 { font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 1px; margin: 22px 0 0; text-transform: uppercase; }
+.recompensas .sub { font-size: 12.5px; margin: 2px 0 0; color: var(--suave); }
+.filtros { display: flex; gap: 6px; overflow-x: auto; margin: 10px -18px 0; padding: 0 18px 2px; scrollbar-width: none; }
+.filtros::-webkit-scrollbar { display: none; }
+.filtro { flex: none; font: inherit; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--tinta); background: transparent; color: var(--tinta); cursor: pointer; }
+.filtro[aria-pressed="true"] { background: var(--tinta); color: var(--fondo); }
+.grupo-premios { margin-top: 12px; background: #fff; border-radius: 14px; padding: 4px 12px; }
+.grupo-cab { display: flex; align-items: center; gap: 8px; padding: 9px 0 6px; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900;
+  font-size: 12.5px; letter-spacing: .8px; text-transform: uppercase; }
+.grupo-cab i { width: 26px; height: 26px; border-radius: 50%; background: var(--naranja); display: grid; place-items: center; }
+.grupo-cab i svg { width: 15px; height: 15px; }
+.premio { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--linea); }
+.premio-texto { flex: 1; min-width: 0; }
+.premio-nombre { font-size: 13.5px; line-height: 1.2; }
+.premio-desc { font-size: 11.5px; line-height: 1.3; color: var(--suave); }
+.coste { flex: none; text-align: right; font-size: 11px; line-height: 1.15; }
+.coste b { display: inline-block; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 12px; padding: 3px 9px; border-radius: 999px;
+  border: 2px solid var(--tinta); white-space: nowrap; }
+.coste small { display: block; margin-top: 3px; color: var(--suave); font-weight: 700; }
+.premio.listo .coste b { background: var(--naranja); }
+.premio .btn { padding: 6px 12px; font-size: 12px; margin-top: 4px; }
+.sin-premios { font-size: 13px; color: var(--suave); padding: 12px 0; }
+
+/* ===== Invita y gana: código de referidos ===== */
+.invita { margin-top: 22px; border: 2px dashed var(--tinta); border-radius: 14px; padding: 14px; }
+.invita h2 { margin: 0; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+.invita p { font-size: 13px; margin: 4px 0 0; }
+.codigo-ref { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.codigo-ref code { flex: 1; text-align: center; font-family: "Nunito", "Quicksand", system-ui, sans-serif; font-weight: 900; font-size: 24px; letter-spacing: 4px;
+  background: #fff; border-radius: 10px; padding: 6px 8px; }
+.invita .fila-botones { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.invita .fila-botones .btn { flex: 1; justify-content: center; padding: 10px 12px; font-size: 14px; }
+.invita .fila-botones svg { width: 20px; height: 20px; flex: none; }
 
 .btn { font: inherit; font-weight: 700; font-size: 13px; border: 2px solid var(--tinta); background: var(--naranja); color: var(--tinta);
   border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
@@ -135,15 +246,37 @@ details[open] summary .flecha { transform: rotate(180deg); }
 .medalla.bloqueada .medalla-ico { background: transparent; border: 2px dashed var(--linea); color: var(--suave); }
 .medalla-fecha { display: block; font-size: 11px; color: var(--suave); font-weight: 500; }
 
-/* Contacto */
-.contacto { display: flex; gap: 10px; margin-top: 28px; }
-.contacto .btn { padding: 12px 18px; font-size: 14px; }
-.contacto .wa { flex: 1; justify-content: center; }
-.contacto svg { width: 18px; height: 18px; }
+/* Contacto: catálogo, WhatsApp e Instagram (logos oficiales, de Simple Icons, licencia CC0) */
+.catalogo { display: flex; justify-content: center; margin-top: 28px; padding: 13px 18px; font-size: 15px; }
+.catalogo svg { width: 20px; height: 20px; }
+.contacto { display: flex; gap: 10px; margin-top: 10px; }
+.contacto .btn { padding: 11px 18px; font-size: 15px; }
+.contacto .wa { flex: 1; justify-content: center; background: var(--fondo); }
+.contacto svg { width: 24px; height: 24px; }
+.contacto .ig { padding: 11px 13px; }
 .pie { margin-top: 22px; text-align: center; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--suave); }
 
 /* Estados */
 .estado { padding: 60px 0; text-align: center; }
+/* Espera de Google: la impresora de ImpresionA saca tu tarjeta y le estampa sellos (solo transform/opacity) */
+.imprimiendo { width: 132px; margin: 0 auto 18px; }
+.impresora { position: relative; z-index: 2; height: 46px; border-radius: 12px; background: var(--tinta); }
+.impresora .luz { position: absolute; top: 12px; right: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--naranja); animation: parpadea 1.1s ease-in-out infinite; }
+.impresora .ranura { position: absolute; left: 14px; right: 14px; bottom: 9px; height: 4px; border-radius: 4px; background: var(--naranja); }
+.salida { position: relative; z-index: 1; height: 74px; margin: -11px 22px 0; overflow: hidden; }
+.hoja { height: 70px; background: #fff; border: 2px solid var(--tinta); border-top: 0; border-radius: 0 0 10px 10px; padding: 18px 10px 0;
+  display: flex; gap: 6px; justify-content: center; align-items: flex-start; position: relative; animation: sale 2.4s cubic-bezier(.45,0,.2,1) infinite; }
+.hoja b { width: 18px; height: 18px; border-radius: 50%; background: var(--naranja); border: 2px solid var(--tinta); opacity: 0; transform: scale(1.8);
+  animation: estampa 2.4s cubic-bezier(.3,1.6,.5,1) infinite; }
+.hoja b:nth-child(2) { animation-delay: .15s; }
+.hoja b:nth-child(3) { animation-delay: .3s; }
+.hoja span { position: absolute; left: 12px; right: 40px; bottom: 12px; height: 4px; border-radius: 4px; background: var(--hueco); }
+@keyframes sale { 0% { transform: translateY(-100%); } 45%, 85% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes estampa { 0%, 45% { opacity: 0; transform: scale(1.8); } 58%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1); } }
+@keyframes parpadea { 50% { opacity: .25; } }
+#msg-espera { font-weight: 700; color: var(--tinta); transition: opacity .25s; }
+#msg-espera.cambia { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hoja, .hoja b, .impresora .luz { animation: none; } .hoja b { opacity: 1; transform: none; } }
 .estado p { color: var(--suave); }
 .cargando { width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; border: 4px solid var(--hueco); border-top-color: var(--naranja); animation: gira 1s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
@@ -162,12 +295,19 @@ svg.lin { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: r
   </header>
 
   <div id="app">
-    <div class="estado"><div class="cargando"></div><p>Cargando tu tarjeta...</p></div>
+    <div class="estado espera">
+      <div class="imprimiendo" aria-hidden="true">
+        <div class="impresora"><span class="luz"></span><span class="ranura"></span></div>
+        <div class="salida"><div class="hoja"><b></b><b></b><b></b><span></span></div></div>
+      </div>
+      <p id="msg-espera" role="status">Encendiendo la impresora…</p>
+    </div>
   </div>
 
+  <a class="btn catalogo" id="btn-catalogo" href="https://merakidesigns-cu.github.io/catalogo/" target="_blank" rel="noopener"></a>
   <div class="contacto">
     <a class="btn wa" id="btn-wa" target="_blank" rel="noopener"></a>
-    <a class="btn btn-fondo" id="btn-ig" target="_blank" rel="noopener" aria-label="Instagram"></a>
+    <a class="btn btn-fondo ig" id="btn-ig" target="_blank" rel="noopener" aria-label="Instagram"></a>
   </div>
   <div class="pie">Hecho con meraki</div>
 </main>
@@ -209,8 +349,38 @@ const I = {
   check:   '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   flecha:  '<path d="M6 9l6 6 6-6"/>',
   wa:      '<path d="M4 20l1.4-4.1A8 8 0 1 1 8.3 18.8z"/><path d="M9 9.5c.3 2.4 2.6 4.7 5 5l1-1.4-1.8-.9-.8.8c-.8-.4-1.5-1.1-1.9-1.9l.8-.8-.9-1.8z"/>',
-  ig:      '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/>'
+  ig:      '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.6" cy="7.4" r=".6"/>',
+  gota:    '<path d="M12 3.5c3 4 5.5 7 5.5 10.2a5.5 5.5 0 0 1-11 0C6.5 10.5 9 7.5 12 3.5z"/>',
+  corona:  '<path d="M4 8l4 4 4-7 4 7 4-4-1.6 10H5.6z"/><path d="M6 20h12"/>',
+  altavoz: '<path d="M3 10v4h3l7 4V6l-7 4z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5"/><path d="M19 7a7 7 0 0 1 0 10"/>',
+  rayo:    '<path d="M13 3L5 13.5h6L10 21l9-11h-6z"/>'
 };
+
+// El sello es el icono de ImpresionA (disenos/logos/impresiona-icono, versión mínima). Con color: gota, banda y raya naranjas.
+const SELLO_CUERPO = 'M373.49 164.57 L373.33 164.57 L373.33 121.18 C373.33 99.09 355.42 81.18 333.33 81.18 L315.02 81.18 C309.53 81.18 305.08 85.63 305.08 91.12 L305.08 109.62 C305.08 115.17 309.63 119.52 315.18 119.56 C320.64 119.6 325.58 121.84 329.16 125.42 C332.78 129.04 335.02 134.04 335.02 139.56 L335.02 164.63 L177.07 164.63 L177.06 139.56 C177.06 128.51 186.02 119.56 197.06 119.56 L255.08 119.56 C260.6 119.56 265.08 115.08 265.08 109.56 L265.08 91.18 C265.08 85.66 260.6 81.18 255.08 81.18 L178.44 81.18 C156.24 81.18 138.28 99.27 138.44 121.48 L138.77 164.54 L138.51 164.54 C106.47 164.54 80.51 190.51 80.51 222.54 L80.51 301.99 C80.51 334.02 106.47 359.99 138.51 359.99 L138.76 359.99 L138.76 390.82 C138.76 412.91 156.66 430.82 178.76 430.82 L333.3 430.82 C355.39 430.82 373.3 412.91 373.3 390.82 L373.3 357.88 L373.49 357.88 C405.53 357.88 431.49 331.91 431.49 299.88 L431.49 222.57 C431.49 190.54 405.53 164.57 373.49 164.57 Z M335.07 372.36 C335.07 383.4 326.1 392.36 315.06 392.36 L197.17 392.36 C186.14 392.36 177.19 383.43 177.17 372.41 L177.06 292.46 C177.06 286.94 181.54 282.45 187.06 282.45 L325.07 282.45 C330.59 282.45 335.07 286.93 335.07 292.45 Z M392.48 302.87 C392.48 312.81 384.42 320.87 374.48 320.87 L355.06 320.87 L355.07 301.16 L355.07 282.45 C355.07 271.4 346.12 262.45 335.07 262.45 L177.05 262.45 C166 262.45 157.05 271.4 157.05 282.45 L157.05 320.87 L137.57 320.87 C127.62 320.87 119.57 312.81 119.57 302.87 L119.57 220.86 C119.57 210.92 127.62 202.86 137.57 202.86 L374.48 202.86 C384.42 202.86 392.48 210.92 392.48 220.86 Z';
+const SELLO_COLOR = '<path fill="#F89127" d="M163.284 221.142 C164.553 222.272 171.687 231.064 169.731 231.523 C161.046 227.264 151.571 235.9 143.108 234.785 C138.293 234.151 134.76 229.588 135.411 224.775 C136.796 214.536 156.347 212.042 163.284 221.142 Z"/><path fill="#F89127" d="M281.72 262.45 L315.55 262.45 C317.05 265.17 317.96 268.66 317.96 272.45 C317.96 276.24 317.05 279.73 315.55 282.45 L281.72 282.45 C283.3 279.82 284.26 276.3 284.26 272.45 C284.26 268.6 283.3 265.08 281.72 262.45 Z"/><path fill="#F89127" d="M232.90 325.40 L279.22 325.40 A12.00 12.00 0 0 1 279.22 349.40 L232.90 349.40 A12.00 12.00 0 0 1 232.90 325.40 Z"/>';
+const sello = (cls, color) => `<svg class="${cls || ''}" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${SELLO_CUERPO}"/>${color ? SELLO_COLOR : ''}</svg>`;
+const DESTELLO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c.7 5 2.5 7.3 10 10-7.5 2.7-9.3 5-10 10-.7-5-2.5-7.3-10-10C9.5 9.3 11.3 7 12 2z"/></svg>';
+
+// ===== Rangos: van por los sellos canjeados. Los nombres y cifras llegan de la hoja (Codigo.gs › RANGOS);
+// estos son los de respaldo mientras el Apps Script no tenga la versión nueva. =====
+// Nombre provisional del ranking de quien más clientes nuevos trae con su código (pendiente de que Daniel lo elija)
+const TITULO_TOP = 'La voz de la casa';
+const ZONAS_6 ='Playa, Plaza, La Lisa, Marianao, Centro Habana y Habana Vieja';
+const RANGOS_RESPALDO = [
+  { nombre: 'Inicial', desde: 0, ventajas: [] },
+  { nombre: 'Cara conocida', desde: 5, ventajas: ['Empaque personalizado', 'Mensajería gratis en todos los pedidos a Playa y Vedado', '1 sticker de regalo en cada pedido'] },
+  { nombre: 'De confianza', desde: 15, ventajas: ['Empaque personalizado', 'Mensajería gratis en todos los pedidos a ' + ZONAS_6, '2 stickers de regalo en cada pedido'] },
+  { nombre: 'Familia', desde: 35, ventajas: ['Empaque personalizado', 'Mensajería gratis en todos los pedidos a ' + ZONAS_6, 'Express gratis una vez al mes', '3 stickers de regalo en cada pedido'] }
+];
+const RANGO_ICONO = ['gota', 'medalla', 'estrella', 'corona'];
+const RANGO_COLOR = ['#E0DEDA','#C98A55', '#C9C7C2', '#F89127'];
+const RANGO_LEMA  = ['Tu historia con ImpresionA empieza aquí', 'Ya te conocemos por aquí', 'Cuentas con nosotros', 'Ya eres de la familia'];
+function rangoInfo(d) {
+  if (d.rango && d.rango.rangos) return { lista: d.rango.rangos, actual: d.rango.actual, canjeados: d.rango.canjeados };
+  const i = RANGOS_RESPALDO.findIndex(r => r.nombre.toLowerCase() === String(d.nivel || '').toLowerCase());
+  return { lista: RANGOS_RESPALDO, actual: Math.max(0, i), canjeados: null };
+}
 const ico = (n, cls) => `<svg class="lin ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
 function iconoProducto(p) {
@@ -222,6 +392,7 @@ function iconoProducto(p) {
   if (/im[aá]n/.test(t)) return 'iman';
   if (/tarjeta/.test(t)) return 'tarjeta';
   if (/combo|regalo/.test(t)) return 'regalo';
+  if (/express|r[aá]pid/.test(t)) return 'rayo';
   return 'bolsa';
 }
 
@@ -257,7 +428,8 @@ function mensaje(d) {
   if (!d.historial.length && !d.sellos) return 'Tu primera compra te da tus primeros sellos.';
   if (mes === 0 || (mes === 1 && dia <= 14)) return 'San Valentín se acerca: pide tu regalo con tiempo.';
   if (mes === 11) return 'Diciembre es mes de regalos. ¡Pide con tiempo!';
-  if (d.nivel.toLowerCase() === 'oro') return 'Nivel Oro: ya eres de la casa.';
+  const r = rangoInfo(d);
+  if (r.actual === r.lista.length - 1) return `Ya eres ${r.lista[r.actual].nombre}: lo mejor de la casa es para ti.`;
   if (!d.sellos) return 'Tus sellos vuelven a sumar con cada compra.';
   return 'Gracias por seguir confiando en nosotros.';
 }
@@ -269,16 +441,12 @@ function elegirAviso(d, listos, siguiente, confirmado, pendiente) {
   if (listos.length && !pendiente) return { destacado: true, icono: 'regalo', titulo: '¡Tienes un premio listo!',
     texto: listos.length === 1 ? `Ya puedes canjear <b>${esc(listos[0].nombre)}</b>.` : `Ya puedes canjear <b>${listos.length} premios</b>.`,
     accion: 'Ver premios' };
-  if (siguiente && siguiente.costo - d.sellos <= 3) {
-    const n = siguiente.costo - d.sellos;
-    return { icono: 'estrella', titulo: '¡Ya casi!',
-      texto: `Te ${plural(n, 'falta', 'faltan')} <b>${n} ${plural(n, 'sello', 'sellos')}</b> para <b>${esc(siguiente.nombre)}</b>.` };
-  }
+  // («¡Ya casi!» ya no va aquí: lo dice el bloque «Próximo premio»)
   const dias = diasDesde(d.ultimaVisita);
   if (dias !== null && dias >= DIAS_INACTIVIDAD) return { icono: 'reloj', titulo: 'Te echamos de menos',
     texto: `Hace ${dias} días que no te vemos. ¿Preparamos algo bonito?` };
   if (!leer(CLAVE_BIENVENIDA)) return { icono: 'hola', titulo: '¡Te damos la bienvenida!', cerrable: true,
-    texto: 'Cada compra en ImpresionA te da <b>sellos</b>, y cada <b>medalla</b> uno más. Júntalos y cámbialos por <b>premios</b>. Y cuanto más compras, más sube tu <b>nivel</b>.' };
+    texto: 'Cada compra en ImpresionA te da <b>sellos</b>, y cada <b>medalla</b> te da más. Cámbialos por <b>premios</b>: cuantos más sellos canjeas, más sube tu <b>rango</b>.' };
   return null;
 }
 
@@ -292,7 +460,12 @@ function pintar(d) {
   datos = d;
   d.historial = d.historial || [];
   d.premios = d.premios || [];
-  d.logros = d.logros || [];
+  // «Altavoz» puede venir repetida (una por invitado): se junta en una sola medalla con «veces»
+  d.logros = (d.logros || []).reduce((acc, l) => {
+    const ya = acc.find(x => x.nombre.trim().toLowerCase() === String(l.nombre).trim().toLowerCase());
+    if (ya) ya.veces++; else acc.push(Object.assign({}, l, { veces: 1 }));
+    return acc;
+  }, []);
 
   const consumibles = d.premios.filter(p => p.tipo === 'consumible').sort((a, b) => a.costo - b.costo);
   const permanentes = d.premios.filter(p => p.tipo === 'permanente');
@@ -304,92 +477,211 @@ function pintar(d) {
   let pendiente = leer(CLAVE_CANJE), confirmado = null;
   if (pendiente && d.sellos < pendiente.sellos) { confirmado = pendiente.premio; borrar(CLAVE_CANJE); pendiente = null; }
 
-  // Barra de sellos: avance hacia el próximo premio
-  const meta = siguiente ? siguiente.costo : (consumibles.length ? consumibles[consumibles.length - 1].costo : 10);
-  const pct = Math.max(d.sellos ? 4 : 0, Math.min(100, Math.round(d.sellos / meta * 100)));
-  let textoBarra;
-  if (siguiente) {
-    const n = siguiente.costo - d.sellos;
-    textoBarra = `Te ${plural(n, 'falta', 'faltan')} <b>${n}</b> para <span class="clave">${esc(siguiente.nombre)}</span>`;
-  } else if (consumibles.length) {
-    textoBarra = '<span class="clave">¡Puedes canjear cualquier premio!</span>';
-  } else {
-    textoBarra = 'Pronto verás aquí tu próximo premio.';
+  // «Tus sellos» (Daniel, 14/12): solo los sellos estampados, sin apuntar a ningún premio; el cliente elige en la lista.
+  // Filas de 7: los sellos que tiene y huecos hasta completar la fila. Desde 28, se ven 27 y «+N».
+  const pct = 0;
+  const TOPE = 28, nVer = d.sellos > TOPE ? TOPE - 1 : d.sellos;
+  const huecos = Math.max(7, Math.ceil((nVer + 1) / 7) * 7) - nVer - (d.sellos > TOPE ? 1 : 0);
+  let proximo = `<div class="p-fila"><span>Tus sellos</span></div>
+    <div class="estampas" role="img" aria-label="${d.sellos} ${plural(d.sellos, 'sello', 'sellos')}">${
+      Array.from({ length: nVer }, (_, i) => `<span class="estampa puesta" style="--g:${(i * 37) % 17 - 8}deg;animation-delay:${i * 50}ms">${sello()}</span>`).join('') +
+      (d.sellos > TOPE ? `<span class="estampa mas">+${d.sellos - nVer}</span>` : '') +
+      Array.from({ length: d.sellos > TOPE ? 0 : huecos }, () => '<span class="estampa hueco"></span>').join('')}</div>`;
+  if (false) {
   }
 
   const aviso = elegirAviso(d, listos, siguiente, confirmado, pendiente);
-  const nivel = esc(d.nivel);
+  const nLogros = Math.max(hitos.length, d.logros.length);
+
+  // Rango: tarjeta, insignia y escalera
+  const R = rangoInfo(d), ra = R.actual, rn = esc(R.lista[ra].nombre), ultimo = R.lista.length - 1;
+  const icoRango = i => ico(RANGO_ICONO[i] || 'estrella');
+  let avance = ra, notaRango;
+  if (R.canjeados === null) {
+    notaRango = 'Tu rango sube con los sellos que canjeas por premios.';
+  } else if (ra < ultimo) {
+    const sig = R.lista[ra + 1], f = sig.desde - R.canjeados;
+    avance = ra + Math.min(1, (R.canjeados - R.lista[ra].desde) / (sig.desde - R.lista[ra].desde));
+    notaRango = `Has canjeado <b>${R.canjeados} ${plural(R.canjeados, 'sello', 'sellos')}</b>. Te ${plural(f, 'falta', 'faltan')} <b>${f}</b> ${plural(f, 'sello canjeado', 'sellos canjeados')} para el rango <b>${esc(sig.nombre)}</b>.`;
+  } else {
+    notaRango = `Has canjeado <b>${R.canjeados} sellos</b>. Estás en el rango más alto: gracias por estar siempre.`;
+  }
+  // Ventajas: las de su rango (y las permanentes de la hoja) y, debajo, lo que gana en el siguiente
+  const propias = (R.lista[ra].ventajas || []).concat(permanentes.map(p => p.nombre + (p.descripcion ? ' (' + p.descripcion + ')' : '')));
+  const proximas = ra < ultimo ? (R.lista[ra + 1].ventajas || []).filter(v => propias.indexOf(v) < 0) : [];
+  const li = (t, i) => `<li>${ico(i)}<span>${esc(t)}</span></li>`;
+  const ventajasHtml = (propias.length ? `<ul class="ventajas">${propias.map(t => li(t, 'check')).join('')}</ul>` : '') +
+    (proximas.length ? `<ul class="ventajas"><li><span><b>En el rango ${esc(R.lista[ra + 1].nombre)} tendrás:</b></span></li>${proximas.map(t => li(t, 'candado')).join('')}</ul>` : '');
+  // En la tarjeta: medallas ganadas (de las que hay), «cliente desde» con mes y año, y una barrita hacia el siguiente rango
+  const nM = d.logros.length;
+  const medallasTarjeta = `<span class="t-chip" aria-label="${nM} ${plural(nM, 'medalla', 'medallas')} de ${nLogros}">${ico('medalla')}<b>${nM}</b>/${nLogros}</span>`;
+  const fDesde = d.desde && aFecha(d.desde);
+  const desdeTarjeta = `<div class="t-desde">${fDesde ? 'Cliente desde ' + MESES[fDesde.getMonth()] + '. ' + fDesde.getFullYear() : 'Cliente nuevo'}</div>`;
+  let avanceTarjeta = '';
+  if (R.canjeados !== null && ra < ultimo) {
+    const sig = R.lista[ra + 1], p = Math.round(Math.min(1, (R.canjeados - R.lista[ra].desde) / (sig.desde - R.lista[ra].desde)) * 100);
+    avanceTarjeta = `<div class="t-avance"><span>${rn}</span><span class="barrita"><b style="width:${p}%"></b></span><span>${esc(sig.nombre)}</span></div>`;
+  } else if (ra === ultimo) {
+    avanceTarjeta = `<div class="t-avance"><span>Rango más alto</span><span class="barrita"><b style="width:100%"></b></span>${ico('corona')}</div>`;
+  }
+  // Top 1 en invitados (Codigo.gs › topInvitados): banda «TOP 1» en la tarjeta y nota debajo
+  const inv = d.invitados || { suyos: 0, top: false }, esTop = !!inv.top;
+  const escalera = R.lista.map((x, i) => `<div class="peldano${i <= ra ? ' hecho' : ''}${i === ra ? ' aqui' : ''}" style="--rcolor:${RANGO_COLOR[i] || '#F89127'}">
+      <i>${icoRango(i)}</i><b>${esc(x.nombre)}</b>${x.desde ? `${x.desde} ${plural(x.desde, 'sello', 'sellos')}` : 'al empezar'}</div>`).join('');
 
   app.innerHTML = `
     <section class="saludo">
-      <h1>¡Holaa, <em>${esc(primerNombre(d.nombre))}</em>!</h1>
+      <h1>¡Hola, <em>${esc(primerNombre(d.nombre))}</em>!</h1>
       <p class="mensaje">${mensaje(d)}</p>
-      <span class="nivel nivel-${nivel.toLowerCase()}">Nivel ${nivel}</span>
     </section>
 
-    <section class="sellos" aria-label="Tus sellos">
-      <div class="sellos-fila"><span class="sellos-num">${d.sellos}</span><span class="sellos-et">${plural(d.sellos, 'sello disponible', 'sellos disponibles')}</span></div>
-      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${meta}" aria-valuenow="${Math.min(d.sellos, meta)}"><i style="width:0"></i></div>
-      <p class="barra-texto">${textoBarra}</p>
+    <section class="tarjeta r${Math.min(ra, 3)}" aria-label="Tu tarjeta, ${rn}">
+      <span class="t-circulo t-c1"></span>${ra > 0 ? '<span class="t-circulo t-c2"></span>' : ''}
+      ${esTop ? `<span class="t-banda" aria-hidden="true">${ico('altavoz')}TOP 1</span>` : ''}
+      ${ra === 3 ? `<span class="destello" style="top:34%;right:20%">${DESTELLO}</span><span class="destello" style="top:58%;right:34%;width:8px;height:8px">${DESTELLO}</span>` : ''}
+      ${ra > 0 ? ico(RANGO_ICONO[ra] || 'estrella', 't-marca-agua') : sello('t-marca-agua')}
+      <div class="t-cab">${sello('t-sello', true)}<span class="t-marca"><b>IMPRESIONA</b>TARJETA DE FIDELIDAD</span></div>
+      <div class="t-nombre">${esc(d.nombre)}</div>
+      <div class="t-lema">${RANGO_LEMA[ra] || ''}</div>
+      ${desdeTarjeta}
+      <div class="t-pie">
+        <div class="t-sellos"><b>${d.sellos}</b><span>${plural(d.sellos, 'sello', 'sellos')}<br>para canjear</span></div>
+        <div class="t-derecha">${medallasTarjeta}<span class="insignia"><i>${icoRango(ra)}</i>${rn}</span></div>
+      </div>
+      ${avanceTarjeta}
+    </section>
+    ${esTop ? `<p class="top-nota"><i>${ico('altavoz')}</i><span>Eres <b>Top 1</b> en <b>${esc(TITULO_TOP)}</b>: nadie ha traído más clientes nuevos que tú. ¡Gracias por recomendarnos!</span></p>` : ''}
+
+    <section class="proximo">${proximo}</section>
+
+    <section class="rango" aria-label="Tu rango">
+      <div class="rango-cab"><span>Tu rango</span><b>${rn}</b></div>
+      <div class="escalera"><span class="lleno"></span>${escalera}</div>
+      <p class="p-nota">${notaRango}</p>
+      ${ventajasHtml}
     </section>
 
-    ${aviso ? `
+    ${aviso && !aviso.accion ? `
     <div class="aviso ${aviso.destacado ? 'destacado' : ''}" id="aviso">
-      <div class="aviso-ico">${ico(aviso.icono)}</div>
       <div class="aviso-cuerpo">
         <div class="aviso-titulo">${aviso.titulo}</div>
         <div class="aviso-texto">${aviso.texto}</div>
-        ${aviso.accion ? `<div class="aviso-accion"><button class="btn btn-fondo" id="ir-premios">${aviso.accion}</button></div>` : ''}
       </div>
       ${aviso.cerrable ? `<button class="cerrar" id="cerrar-aviso" aria-label="Cerrar">×</button>` : ''}
     </div>` : ''}
 
+    <section class="recompensas" id="sec-premios">
+      <h2>Recompensas</h2>
+      <p class="sub">Cambia tus sellos por estos premios.</p>
+      ${pintarPremios(consumibles, pendiente, d)}
+    </section>
+
+    ${pintarInvita(d, hitos)}
+
     <div class="secciones">
-      <details open id="sec-premios">
-        <summary>${ico('regalo', 'ico')} Recompensas <span class="cuenta">${listos.length ? listos.length + ' ' + plural(listos.length, 'lista', 'listas') : ''}</span>${ico('flecha', 'flecha')}</summary>
-        <div class="panel">${pintarPremios(consumibles, permanentes, pendiente, d)}</div>
-      </details>
-      <details>
+      <details id="sec-pedidos">
         <summary>${ico('bolsa', 'ico')} Mis pedidos <span class="cuenta">${d.historial.length || ''}</span>${ico('flecha', 'flecha')}</summary>
         <div class="panel">${pintarHistorial(d.historial)}</div>
       </details>
-      <details>
+      <details id="sec-logros">
         <summary>${ico('medalla', 'ico')} Logros <span class="cuenta">${d.logros.length ? d.logros.length + (hitos.length ? '/' + Math.max(hitos.length, d.logros.length) : '') : ''}</span>${ico('flecha', 'flecha')}</summary>
         <div class="panel">${pintarLogros(hitos, d.logros)}</div>
       </details>
     </div>`;
 
-  requestAnimationFrame(() => { const b = app.querySelector('.barra i'); if (b) b.style.width = pct + '%'; });
+  requestAnimationFrame(() => {
+    const b = app.querySelector('.barra i'); if (b) b.style.width = pct + '%';
+    const l = app.querySelector('.escalera .lleno'); if (l) l.style.width = (avance / Math.max(1, ultimo) * 75) + '%';
+  });
 
   const cerrar = document.getElementById('cerrar-aviso');
   if (cerrar) cerrar.onclick = () => { guardar(CLAVE_BIENVENIDA, true); document.getElementById('aviso').remove(); };
   const ir = document.getElementById('ir-premios');
-  if (ir) ir.onclick = () => { const s = document.getElementById('sec-premios'); s.open = true; s.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  app.querySelectorAll('[data-canjear]').forEach(b => b.onclick = () => canjear(consumibles[+b.dataset.canjear]));
+  if (ir) ir.onclick = () => {
+    const f = app.querySelector('[data-filtro="listos"]'); if (f) f.click();
+    document.getElementById('sec-premios').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  app.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => {
+    const s = document.getElementById(b.dataset.abrir); s.open = true; s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  const activarCanjes = () => app.querySelectorAll('[data-canjear]').forEach(b => b.onclick = () => canjear(consumibles[+b.dataset.canjear]));
+  activarCanjes();
+  // Filtros de recompensas: solo se repinta la lista
+  app.querySelectorAll('[data-filtro]').forEach(b => b.onclick = () => {
+    filtroPremios = b.dataset.filtro;
+    app.querySelectorAll('[data-filtro]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const orden = CATS_PREMIO.map(x => x[0]);
+    const cats = [...new Set(consumibles.map(catPremio))].sort((a, c) => (orden.indexOf(a) + 1 || 99) - (orden.indexOf(c) + 1 || 99));
+    document.getElementById('lista-premios').innerHTML = listaPremios(consumibles, pendiente, d, cats);
+    activarCanjes();
+  });
+  activarInvita(d);
   app.querySelectorAll('[data-logro]').forEach(b => b.onclick = () => mostrarLogro(b));
 }
 
-function pintarPremios(consumibles, permanentes, pendiente, d) {
-  if (!consumibles.length && !permanentes.length) return '<p class="vacio">Muy pronto tendrás aquí los premios que puedes ganar.</p>';
-  let html = consumibles.map((p, i) => {
-    let lado;
-    if (pendiente && pendiente.premio === p.nombre) lado = '<button class="btn" disabled>Solicitud enviada</button>';
-    else if (p.costo <= d.sellos) lado = `<button class="btn" data-canjear="${i}" ${pendiente ? 'disabled' : ''}>Canjear</button>`;
-    else lado = `<span class="premio-falta">Faltan ${p.costo - d.sellos}</span>`;
-    return `<div class="premio">
-      <div class="costo">${p.costo}<small>${plural(p.costo, 'sello', 'sellos')}</small></div>
-      <div><div class="premio-nombre">${esc(p.nombre)}</div>${p.descripcion ? `<div class="premio-desc">${esc(p.descripcion)}</div>` : ''}</div>
-      ${lado}
-    </div>`;
-  }).join('');
-  html += permanentes.map(p => `<div class="premio">
-      <div class="costo perm">${ico('estrella')}</div>
-      <div><div class="premio-nombre">${esc(p.nombre)}</div><div class="premio-desc">${esc(p.descripcion || 'Ventaja de tu nivel')}</div></div>
-      <span></span>
-    </div>`).join('');
+// Categorías de recompensa: columna F de Catalogo_Premios; si está vacía, se adivina por el nombre
+const CATS_PREMIO = [['Stickers', 'sticker'], ['Fotografía', 'foto'], ['Pósters', 'poster'], ['Emprendimientos', 'tarjeta'], ['Servicios', 'rayo']];
+function catPremio(p) {
+  if (p.categoria) return p.categoria;
+  return { sticker: 'Stickers', foto: 'Fotografía', carrete: 'Fotografía', iman: 'Fotografía', poster: 'Pósters', tarjeta: 'Emprendimientos', rayo: 'Servicios' }[iconoProducto(p.nombre)] || 'Otros';
+}
+const icoCat = c => ico((CATS_PREMIO.find(x => x[0] === c) || [0, 'regalo'])[1]);
+let filtroPremios = 'todas';
+
+function pintarPremios(consumibles, pendiente, d) {
+  if (!consumibles.length) return '<p class="vacio">Muy pronto tendrás aquí los premios que puedes ganar.</p>';
+  const orden = CATS_PREMIO.map(x => x[0]);
+  const cats = [...new Set(consumibles.map(catPremio))].sort((a, b) => (orden.indexOf(a) + 1 || 99) - (orden.indexOf(b) + 1 || 99));
+  const listos = consumibles.filter(p => p.costo <= d.sellos).length;
+  const chip = (k, t) => `<button type="button" class="filtro" data-filtro="${esc(k)}" aria-pressed="${filtroPremios === k}">${t}</button>`;
+  let html = `<div class="filtros" role="group" aria-label="Filtrar recompensas">${chip('todas', 'Todas')}${listos ? chip('listos', `Puedo canjear (${listos})`) : ''}${cats.map(c => chip(c, esc(c))).join('')}</div>`;
+  html += `<div id="lista-premios">${listaPremios(consumibles, pendiente, d, cats)}</div>`;
   if (pendiente) html += '<p class="nota">Te confirmamos el canje por WhatsApp. Mientras, el resto de premios espera.</p>';
   return html;
 }
+
+function listaPremios(consumibles, pendiente, d, cats) {
+  const fila = p => {
+    const i = consumibles.indexOf(p), listo = p.costo <= d.sellos, n = p.costo - d.sellos;
+    let lado;
+    if (pendiente && pendiente.premio === p.nombre) lado = '<button class="btn" disabled>Enviada</button>';
+    else if (listo) lado = `<b>${p.costo} ${plural(p.costo, 'sello', 'sellos')}</b><br><button class="btn" data-canjear="${i}" ${pendiente ? 'disabled' : ''}>Canjear</button>`;
+    else lado = `<b>${p.costo} ${plural(p.costo, 'sello', 'sellos')}</b><small>${plural(n, 'falta', 'faltan')} ${n}</small>`;
+    return `<div class="premio${listo ? ' listo' : ''}"><div class="premio-texto"><div class="premio-nombre">${esc(p.nombre)}</div>${p.descripcion ? `<div class="premio-desc">${esc(p.descripcion)}</div>` : ''}</div><div class="coste">${lado}</div></div>`;
+  };
+  const grupo = (titulo, icono, lista) => lista.length
+    ? `<div class="grupo-premios"><div class="grupo-cab"><i>${icono}</i>${esc(titulo)}</div>${lista.map(fila).join('')}</div>` : '';
+  if (filtroPremios === 'listos') {
+    const l = consumibles.filter(p => p.costo <= d.sellos);
+    return grupo('Ya puedes canjear', ico('regalo'), l) || '<p class="sin-premios">Aún no te alcanza para ninguno. ¡Ya queda menos!</p>';
+  }
+  return cats.filter(c => filtroPremios === 'todas' || filtroPremios === c)
+    .map(c => grupo(c, icoCat(c), consumibles.filter(p => catPremio(p) === c))).join('');
+}
+
+function pintarInvita(d, hitos) {
+  if (!d.referido) return '';
+  const m = hitos.find(h => h.nombre.toLowerCase() === 'altavoz'), v = m && m.costo > 0 ? m.costo : 1;
+  return `<section class="invita" aria-label="Invita y gana">
+    <h2>Invita y gana</h2>
+    <p>Pasa tu código a alguien que aún no haya comprado. Cuando haga su primer pedido con él, ganas la medalla <b>Altavoz</b> y <b>${v} ${plural(v, 'sello', 'sellos')}</b>. Y por cada cliente nuevo que invites después, <b>1 sello más</b>.</p>
+    <div class="codigo-ref"><code id="codigo-ref">${esc(d.referido)}</code></div>
+    <div class="fila-botones"><button type="button" class="btn" id="compartir-ref">${logo(LOGO_WA)}Compartir</button><button type="button" class="btn btn-fondo" id="copiar-ref">Copiar enlace</button></div>
+  </section>`;
+}
+function enlaceReferido(c) { return URL_CATALOGO + '?ref=' + encodeURIComponent(c); }
+function activarInvita(d) {
+  const c = d.referido, comp = document.getElementById('compartir-ref');
+  if (!comp) return;
+  const texto = `¡Mira el catálogo de ImpresionA! Pide con mi código ${c}: ${enlaceReferido(c)}`;
+  comp.onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
+  document.getElementById('copiar-ref').onclick = function () {
+    const b = this, ok = () => { b.textContent = '¡Copiado!'; setTimeout(() => { b.textContent = 'Copiar enlace'; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(enlaceReferido(c)).then(ok, () => { b.textContent = enlaceReferido(c); });
+    else b.textContent = enlaceReferido(c);
+  };
+}
+
 
 function pintarHistorial(h) {
   if (!h.length) return '<p class="vacio">Aquí verás tus pedidos de ImpresionA.</p>';
@@ -402,7 +694,8 @@ function pintarHistorial(h) {
 
 function pintarLogros(hitos, logros) {
   const ganados = new Map(logros.map(l => [l.nombre.trim().toLowerCase(), l]));
-  const lista = hitos.map(h => ({ nombre: h.nombre, desc: h.descripcion, ganado: ganados.get(h.nombre.trim().toLowerCase()) }));
+  // Cada medalla da los sellos de su fila en el catálogo de premios (vacío o 0 = 1)
+  const lista = hitos.map(h => ({ nombre: h.nombre, desc: h.descripcion, vale: h.costo > 0 ? h.costo : 1, ganado: ganados.get(h.nombre.trim().toLowerCase()) }));
   logros.forEach(l => { if (!hitos.some(h => h.nombre.trim().toLowerCase() === l.nombre.trim().toLowerCase())) lista.push({ nombre: l.nombre, ganado: l }); });
   if (!lista.length) return '<p class="vacio">Con tus compras irás ganando medallas.</p>';
   lista.sort((a, b) => (b.ganado ? 1 : 0) - (a.ganado ? 1 : 0));
@@ -410,10 +703,10 @@ function pintarLogros(hitos, logros) {
   return `<div class="medallas">${lista.map((m, i) => `
     <button type="button" class="medalla ${m.ganado ? '' : 'bloqueada'}" data-logro="${i}" aria-expanded="false" aria-controls="logro-detalle">
       <span class="medalla-ico">${ico(m.ganado ? 'medalla' : 'candado')}</span>
-      ${esc(m.nombre)}${m.ganado && m.ganado.fecha ? `<span class="medalla-fecha">${fechaCorta(m.ganado.fecha)}</span>` : ''}
+      ${esc(m.nombre)}${m.ganado && m.ganado.veces > 1 ? ` ×${m.ganado.veces}` : ''}${m.ganado && m.ganado.fecha ? `<span class="medalla-fecha">${fechaCorta(m.ganado.fecha)}</span>` : ''}
     </button>`).join('')}</div>
     <div class="logro-detalle" id="logro-detalle" aria-live="polite" hidden></div>
-    <p class="nota">Cada medalla te da 1 sello. Toca una para ver cómo conseguirla.</p>`;
+    <p class="nota">Cada medalla te da sellos. Toca una para ver cómo conseguirla y cuántos da.</p>`;
 }
 
 // Al tocar una medalla se muestra debajo qué hay que hacer para conseguirla (otro toque la cierra)
@@ -428,9 +721,10 @@ function mostrarLogro(boton) {
   boton.classList.add('activa');
   boton.setAttribute('aria-expanded', 'true');
   const requisito = m.desc ? esc(m.desc) : 'Un logro especial de ImpresionA.';
+  const v = m.vale || 1, s = v + ' ' + plural(v, 'sello', 'sellos');
   const estado = m.ganado
-    ? '¡Conseguido' + (m.ganado.fecha ? ' el ' + fechaCorta(m.ganado.fecha) : '') + '! Ya sumó 1 sello a tu tarjeta.'
-    : 'Aún no lo tienes. Al conseguirlo ganas 1 sello. ¡A por él!';
+    ? '¡Conseguido' + (m.ganado.fecha ? ' el ' + fechaCorta(m.ganado.fecha) : '') + '! Ya sumó ' + s + ' a tu tarjeta.'
+    : 'Aún no lo tienes. Al conseguirlo ganas ' + s + '. ¡A por él!';
   caja.className = 'logro-detalle' + (m.ganado ? ' ganado' : '');
   caja.innerHTML = `<div class="logro-titulo">${esc(m.nombre)}</div>
     <div class="logro-requisito"><b>Cómo conseguirlo:</b> ${requisito}</div>
@@ -448,33 +742,33 @@ function canjear(p) {
 }
 
 // ===== Botones de contacto =====
+// Logos oficiales de WhatsApp e Instagram (Simple Icons, CC0), rellenos
+const LOGO_WA = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
+const LOGO_IG = 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077';
+const logo = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${d}"/></svg>`;
+const URL_CATALOGO = 'https://merakidesigns-cu.github.io/catalogo/';
 const wa = document.getElementById('btn-wa');
 wa.href = 'https://wa.me/' + WHATSAPP;
-wa.innerHTML = ico('wa') + 'Escríbenos';
+wa.innerHTML = logo(LOGO_WA) + 'Escríbenos';
 const ig = document.getElementById('btn-ig');
 ig.href = 'https://instagram.com/' + INSTAGRAM;
-ig.innerHTML = ico('ig');
+ig.innerHTML = logo(LOGO_IG);
+document.getElementById('btn-catalogo').innerHTML = ico('bolsa') + 'Ver el catálogo';
 
 // ===== Datos de ejemplo para la vista previa (añade #nueva o #lista a la URL) =====
 function demo() {
-  const premios = [
-    { nombre: 'Pack de stickers', tipo: 'consumible', costo: 5, descripcion: '6 stickers a tu elección' },
-    { nombre: 'Imán personalizado', tipo: 'consumible', costo: 8, descripcion: 'Con la foto que quieras' },
-    { nombre: 'Express gratis', tipo: 'consumible', costo: 10, descripcion: 'Tu pedido el mismo día' },
-    { nombre: 'Póster 20×25', tipo: 'consumible', costo: 15, descripcion: 'Del catálogo' },
-    { nombre: 'Prioridad en temporada', tipo: 'permanente', costo: 0, descripcion: 'Desde nivel Plata' },
-    { nombre: 'Primera compra', tipo: 'hito', costo: 0, descripcion: '' },
-    { nombre: 'Cupido', tipo: 'hito', costo: 0, descripcion: 'Compra por San Valentín' },
-    { nombre: 'Salvavidas', tipo: 'hito', costo: 0, descripcion: 'Usa el servicio express' },
-    { nombre: 'Coleccionista', tipo: 'hito', costo: 0, descripcion: '4 productos distintos' },
-    { nombre: 'Nivel Oro', tipo: 'hito', costo: 0, descripcion: '' }
-  ];
+  // Las recompensas y medallas propuestas (catalogo-premios-propuesta.csv)
+  const premios = [{"nombre": "Sticker «Exceso»", "tipo": "consumible", "costo": 2, "descripcion": "Un sticker «Exceso» personalizado", "categoria": "Stickers"}, {"nombre": "Sticker «Nutrition Facts»", "tipo": "consumible", "costo": 4, "descripcion": "El de su facultad", "categoria": "Stickers"}, {"nombre": "4 stickers de 5 cm", "tipo": "consumible", "costo": 5, "descripcion": "Con los diseños que quiera", "categoria": "Stickers"}, {"nombre": "3 stickers de 7 cm", "tipo": "consumible", "costo": 5, "descripcion": "Con los diseños que quiera", "categoria": "Stickers"}, {"nombre": "2 stickers de 10 cm", "tipo": "consumible", "costo": 5, "descripcion": "Con los diseños que quiera", "categoria": "Stickers"}, {"nombre": "12 stickers de 5 cm", "tipo": "consumible", "costo": 13, "descripcion": "Con los diseños que quiera", "categoria": "Stickers"}, {"nombre": "Foto 10×15 cm", "tipo": "consumible", "costo": 5, "descripcion": "Una foto impresa", "categoria": "Fotografía"}, {"nombre": "Carrete de 3 fotos", "tipo": "consumible", "costo": 6, "descripcion": "Carrete de fotos", "categoria": "Fotografía"}, {"nombre": "6 polaroids", "tipo": "consumible", "costo": 9, "descripcion": "Polaroids de 5×8 cm", "categoria": "Fotografía"}, {"nombre": "Foto en imán", "tipo": "consumible", "costo": 12, "descripcion": "Con la foto que quiera", "categoria": "Fotografía"}, {"nombre": "12 polaroids", "tipo": "consumible", "costo": 14, "descripcion": "Polaroids de 5×8 cm", "categoria": "Fotografía"}, {"nombre": "Póster personalizado 15×20", "tipo": "consumible", "costo": 8, "descripcion": "Con la imagen que quiera", "categoria": "Pósters"}, {"nombre": "Póster XL en stock", "tipo": "consumible", "costo": 9, "descripcion": "Uno de los ya impresos, de 30×45 cm", "categoria": "Pósters"}, {"nombre": "Póster personalizado 20×25", "tipo": "consumible", "costo": 9, "descripcion": "Con la imagen que quiera", "categoria": "Pósters"}, {"nombre": "Póster de canción 15×20", "tipo": "consumible", "costo": 9, "descripcion": "Estilo Spotify", "categoria": "Pósters"}, {"nombre": "Póster de álbum 20×25", "tipo": "consumible", "costo": 12, "descripcion": "El álbum que quiera", "categoria": "Pósters"}, {"nombre": "Póster personalizado XL", "tipo": "consumible", "costo": 18, "descripcion": "30×45 cm, con la imagen que quiera", "categoria": "Pósters"}, {"nombre": "10 tarjetas de presentación", "tipo": "consumible", "costo": 7, "descripcion": "Para su negocio", "categoria": "Emprendimientos"}, {"nombre": "Exhibidor de acrílico 8×5", "tipo": "consumible", "costo": 14, "descripcion": "Para su mostrador", "categoria": "Emprendimientos"}, {"nombre": "Express gratis", "tipo": "consumible", "costo": 6, "descripcion": "Un pedido listo el mismo día", "categoria": "Servicios"}, {"nombre": "Mensajería gratis", "tipo": "consumible", "costo": 5, "descripcion": "Un envío gratis a Playa, Plaza, La Lisa, Marianao, Centro Habana o Habana Vieja", "categoria": "Servicios"}, {"nombre": "Primera compra", "tipo": "hito", "costo": 1, "descripcion": "Tu primer pedido en ImpresionA", "categoria": ""}, {"nombre": "Cupido", "tipo": "hito", "costo": 2, "descripcion": "Compra por San Valentín", "categoria": ""}, {"nombre": "Salvavidas", "tipo": "hito", "costo": 1, "descripcion": "Usa el servicio Express", "categoria": ""}, {"nombre": "Coleccionista", "tipo": "hito", "costo": 2, "descripcion": "4 productos distintos", "categoria": ""}, {"nombre": "De feria", "tipo": "hito", "costo": 1, "descripcion": "Haz una compra en nuestro puesto de la Feria", "categoria": ""}, {"nombre": "Altavoz", "tipo": "hito", "costo": 2, "descripcion": "Invita a alguien con tu código y que haga su primer pedido", "categoria": ""}, {"nombre": "Familia", "tipo": "hito", "costo": 3, "descripcion": "Llega al rango más alto", "categoria": ""}];
+  const rango = (actual, canjeados) => ({ actual, canjeados, rangos: RANGOS_RESPALDO });
   const caso = location.hash.slice(1);
-  if (caso === 'nueva') return { nombre: 'Laura', totalGastado: 0, sellos: 0, nivel: 'Bronce', ultimaVisita: '', historial: [], premios, logros: [] };
-  if (caso === 'lista') return { nombre: 'Claudia Pérez', totalGastado: 92, sellos: 11, nivel: 'Oro', ultimaVisita: '2026-11-20',
+  // Casos: ?demo (De confianza) · #nueva (Inicial) · #rango1 · #lista (Familia con premios listos)
+  if (caso === 'nueva') return { nombre: 'Laura', sellos: 0, nivel: 'Inicial', rango: rango(0, 0), referido: 'RLAU72', desde: '', ultimaVisita: '', historial: [], premios, logros: [] };
+  if (caso === 'rango1' || caso === 'bronce') return { nombre: 'Carlos Díaz', sellos: 2, nivel: 'Cara conocida', rango: rango(1, 7), referido: 'RC4RL9', desde: '2026-10-02', ultimaVisita: '2026-12-01',
+    historial: [{ fecha: '2026-12-01', producto: 'Stickers' }], premios, logros: [{ nombre: 'Primera compra', fecha: '2026-10-02' }] };
+  if (caso === 'lista') return { nombre: 'Claudia Pérez', sellos: 11, nivel: 'Familia', rango: rango(3, 40), referido: 'RQ8ZK3', invitados: { suyos: 2, top: true }, desde: '2025-03-04', ultimaVisita: '2026-11-20',
     historial: [{ fecha: '2026-11-20', producto: 'Póster tipo Spotify' }, { fecha: '2026-10-02', producto: 'Carrete de fotos' }],
-    premios, logros: [{ nombre: 'Primera compra', fecha: '2026-03-04' }, { nombre: 'Nivel Oro', fecha: '2026-11-20' }, { nombre: 'Salvavidas', fecha: '2026-06-11' }] };
-  return { nombre: 'María Fernández', totalGastado: 38, sellos: 7, nivel: 'Plata', ultimaVisita: '2026-11-18',
+    premios, logros: [{ nombre: 'Primera compra', fecha: '2025-03-04' }, { nombre: 'Familia', fecha: '2026-11-20' }, { nombre: 'Salvavidas', fecha: '2026-06-11' }, { nombre: 'Altavoz', fecha: '2026-07-01' }, { nombre: 'Altavoz', fecha: '2026-09-03' }, { nombre: 'Coleccionista', fecha: '2026-08-14' }] };
+  return { nombre: 'María Fernández', sellos: 3, nivel: 'De confianza', rango: rango(2, 22), referido: 'RM4F7P', desde: '2026-02-12', ultimaVisita: '2026-11-18',
     historial: [
       { fecha: '2026-11-18', producto: 'Polaroids (12)' },
       { fecha: '2026-10-29', producto: 'Stickers' },
@@ -485,11 +779,25 @@ function demo() {
 }
 
 // ===== Arranque =====
+// Frases de la espera: cambian cada 1,8 s y se quedan en la última; paran solas cuando se pinta la tarjeta
+(function frasesEspera() {
+  const FRASES = ['Encendiendo la impresora…', 'Buscando tu tarjeta…', 'Contando tus sellos…', 'Puliendo tus medallas…', 'Ya casi está…'];
+  let i = 0;
+  const t = setInterval(() => {
+    const p = document.getElementById('msg-espera');
+    if (!p || i >= FRASES.length - 1) return clearInterval(t);
+    p.classList.add('cambia');
+    setTimeout(() => { p.textContent = FRASES[++i]; p.classList.remove('cambia'); }, 250);
+  }, 1800);
+})();
+
 function errorDeCarga() {
   document.getElementById('app').innerHTML = '<div class="estado"><p><b>No pudimos cargar tu tarjeta.</b><br>Revisa tu conexión y recarga la página.</p></div>';
 }
 
-if (DEMO) {
+if (DEMO && location.hash === '#espera') {
+  // Vista previa de la espera: no se pinta nada
+} else if (DEMO) {
   // Vista previa con datos de ejemplo: ?demo (añade #nueva o #lista para otros casos)
   pintar(demo());
   window.addEventListener('hashchange', () => pintar(demo()));
