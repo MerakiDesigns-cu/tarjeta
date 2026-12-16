@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-/XXdeXfrErC1iPaok2k6OcVBJ3Frh2oKyA1zUAuWO8E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1aDrhxoI6m28DJD5Uizozy4JpdviQKe1U2gLG920EvU=' 'sha256-IQHAjvcZWdNbrxX3cwV/326VwcU7Ts6st4LmlVNH/a0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi Tarjeta ImpresionA</title>
@@ -138,6 +138,9 @@ main { position: relative; z-index: 1; max-width: 440px; margin: 0 auto; padding
 .ventajas { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px dashed var(--linea); list-style: none; display: grid; gap: 6px; font-size: 12.5px; }
 .ventajas li { display: flex; gap: 8px; align-items: flex-start; }
 .ventajas svg { flex: none; width: 16px; height: 16px; color: var(--naranja); margin-top: 1px; }
+.condiciones { margin: 10px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--suave); }
+.letra { margin: 22px 0 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--suave); }
+.letra + .pie { margin-top: 8px; }
 
 /* ===== Próximo premio: los sellos estampados hacia ese premio (sin tope general) ===== */
 .proximo { margin-top: 12px; background: #fff; border-radius: 14px; padding: 12px 14px; }
@@ -332,6 +335,7 @@ svg.lin { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: r
     <a class="btn wa" id="btn-wa" target="_blank" rel="noopener"></a>
     <a class="btn btn-fondo ig" id="btn-ig" target="_blank" rel="noopener" aria-label="Instagram"></a>
   </div>
+  <p class="letra">ImpresionA puede cambiar los premios y las condiciones.</p>
   <div class="pie">Hecho con meraki</div>
 </main>
 
@@ -392,17 +396,22 @@ const TITULO_TOP = 'La voz de la casa';
 const ZONAS_6 ='Playa, Plaza, La Lisa, Marianao, Centro Habana y Habana Vieja';
 const RANGOS_RESPALDO = [
   { nombre: 'Inicial', desde: 0, ventajas: [] },
-  { nombre: 'Cara conocida', desde: 5, ventajas: ['Empaque personalizado', 'Mensajería gratis en todos los pedidos a Playa y Vedado', '1 sticker de regalo en cada pedido'] },
-  { nombre: 'De confianza', desde: 15, ventajas: ['Empaque personalizado', 'Mensajería gratis en todos los pedidos a ' + ZONAS_6, '2 stickers de regalo en cada pedido'] },
-  { nombre: 'Familia', desde: 35, ventajas: ['Empaque personalizado', 'Mensajería gratis en todos los pedidos a ' + ZONAS_6, 'Express gratis una vez al mes', '3 stickers de regalo en cada pedido'] }
+  { nombre: 'Cara conocida', desde: 10, ventajas: ['Empaque personalizado', 'Mensajería gratis a Playa y Vedado, una vez al mes', '1 sticker de regalo en cada pedido'] },
+  { nombre: 'De confianza', desde: 20, ventajas: ['Empaque personalizado', 'Mensajería gratis a ' + ZONAS_6 + ', una vez al mes', '2 stickers de regalo en cada pedido'] },
+  { nombre: 'Familia', desde: 35, ventajas: ['Empaque personalizado', 'Mensajería gratis a ' + ZONAS_6 + ', una vez al mes', 'Express gratis una vez al mes', '3 stickers de regalo en cada pedido'] }
 ];
+// Condiciones (Daniel, 15/12/2026); el Apps Script las manda en rango.pedidoMinimo, rango.meses y referidoMinimo
+const PEDIDO_MINIMO = 2700, MESES_SIN_COMPRAR = 6, REFERIDO_MINIMO = 1800;
+const cup = n => Number(n).toLocaleString('es-ES').replace(/\./g, ' ') + ' CUP';
 const RANGO_ICONO = ['gota', 'medalla', 'estrella', 'corona'];
 const RANGO_COLOR = ['#E0DEDA','#C98A55', '#C9C7C2', '#F89127'];
 const RANGO_LEMA  = ['Tu historia con ImpresionA empieza aquí', 'Ya te conocemos por aquí', 'Cuentas con nosotros', 'Ya eres de la familia'];
 function rangoInfo(d) {
-  if (d.rango && d.rango.rangos) return { lista: d.rango.rangos, actual: d.rango.actual, canjeados: d.rango.canjeados };
+  const R = d.rango || {};
+  const extra = { bajado: !!R.bajado, minimo: R.pedidoMinimo || PEDIDO_MINIMO, meses: R.meses || MESES_SIN_COMPRAR };
+  if (R.rangos) return Object.assign({ lista: R.rangos, actual: R.actual, canjeados: R.canjeados }, extra);
   const i = RANGOS_RESPALDO.findIndex(r => r.nombre.toLowerCase() === String(d.nivel || '').toLowerCase());
-  return { lista: RANGOS_RESPALDO, actual: Math.max(0, i), canjeados: null };
+  return Object.assign({ lista: RANGOS_RESPALDO, actual: Math.max(0, i), canjeados: null }, extra);
 }
 const ico = (n, cls) => `<svg class="lin ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 
@@ -524,6 +533,9 @@ function pintar(d) {
   let avance = ra, notaRango;
   if (R.canjeados === null) {
     notaRango = 'Tu rango sube con los sellos que canjeas por premios.';
+  } else if (R.bajado) {
+    avance = ra + 1;
+    notaRango = `Llevas más de ${R.meses} meses sin comprar y has bajado al rango <b>${rn}</b>. Tus sellos siguen intactos: con tu próximo pedido recuperas el rango <b>${esc(R.lista[ra + 1].nombre)}</b>.`;
   } else if (ra < ultimo) {
     const sig = R.lista[ra + 1], f = sig.desde - R.canjeados;
     avance = ra + Math.min(1, (R.canjeados - R.lista[ra].desde) / (sig.desde - R.lista[ra].desde));
@@ -536,7 +548,8 @@ function pintar(d) {
   const proximas = ra < ultimo ? (R.lista[ra + 1].ventajas || []).filter(v => propias.indexOf(v) < 0) : [];
   const li = (t, i) => `<li>${ico(i)}<span>${esc(t)}</span></li>`;
   const ventajasHtml = (propias.length ? `<ul class="ventajas">${propias.map(t => li(t, 'check')).join('')}</ul>` : '') +
-    (proximas.length ? `<ul class="ventajas"><li><span><b>En el rango ${esc(R.lista[ra + 1].nombre)} tendrás:</b></span></li>${proximas.map(t => li(t, 'candado')).join('')}</ul>` : '');
+    (proximas.length ? `<ul class="ventajas"><li><span><b>${R.bajado ? 'Con tu próximo pedido recuperas' : 'En el rango ' + esc(R.lista[ra + 1].nombre) + ' tendrás'}:</b></span></li>${proximas.map(t => li(t, 'candado')).join('')}</ul>` : '') +
+    `<p class="condiciones">La mensajería gratis y los stickers de regalo valen en pedidos de ${cup(R.minimo)} o más. Si pasas ${R.meses} meses sin comprar, bajas un rango; tus sellos no se tocan.</p>`;
   // En la tarjeta: medallas ganadas (de las que hay), «cliente desde» con mes y año, y una barrita hacia el siguiente rango
   const nM = d.logros.length;
   const medallasTarjeta = `<span class="t-chip" aria-label="${nM} ${plural(nM, 'medalla', 'medallas')} de ${nLogros}">${ico('medalla')}<b>${nM}</b>/${nLogros}</span>`;
@@ -700,7 +713,7 @@ function pintarInvita(d, hitos) {
   const m = hitos.find(h => h.nombre.toLowerCase() === 'altavoz'), v = m && m.costo > 0 ? m.costo : 1;
   return `<section class="invita" aria-label="Invita y gana">
     <h2>Invita y gana</h2>
-    <p>Pasa tu código a alguien que aún no haya comprado. Cuando haga su primer pedido con él, ganas la medalla <b>Altavoz</b> y <b>${v} ${plural(v, 'sello', 'sellos')}</b>. Y por cada cliente nuevo que invites después, <b>1 sello más</b>.</p>
+    <p>Pasa tu código a alguien que aún no haya comprado. Cuando haga y pague su primer pedido con él, de ${cup(d.referidoMinimo || REFERIDO_MINIMO)} o más, ganas la medalla <b>Altavoz</b> y <b>${v} ${plural(v, 'sello', 'sellos')}</b>. Y por cada cliente nuevo que invites después, <b>1 sello más</b>.</p>
     <div class="codigo-ref"><code id="codigo-ref">${esc(d.referido)}</code></div>
     <div class="fila-botones"><button type="button" class="btn" id="compartir-ref">${logo(LOGO_WA)}Compartir</button><button type="button" class="btn btn-fondo" id="copiar-ref">Copiar enlace</button></div>
   </section>`;
@@ -802,7 +815,9 @@ function demo() {
   const caso = location.hash.slice(1);
   // Casos: ?demo (De confianza) · #nueva (Inicial) · #rango1 · #lista (Familia con premios listos)
   if (caso === 'nueva') return { nombre: 'Laura', sellos: 0, nivel: 'Inicial', rango: rango(0, 0), referido: 'RLAU72', desde: '', ultimaVisita: '', historial: [], premios, logros: [] };
-  if (caso === 'rango1' || caso === 'bronce') return { nombre: 'Carlos Díaz', sellos: 2, nivel: 'Cara conocida', rango: rango(1, 7), referido: 'RC4RL9', desde: '2026-10-02', ultimaVisita: '2026-12-01',
+  if (caso === 'bajado') return { nombre: 'Rosa Gil', sellos: 4, nivel: 'Cara conocida', rango: Object.assign(rango(1, 24), { bajado: true }), referido: 'RROS55', desde: '2025-09-10', ultimaVisita: '2026-05-02',
+    historial: [{ fecha: '2026-05-02', producto: 'Polaroids (12)' }], premios, logros: [{ nombre: 'Primera compra', fecha: '2025-09-10' }] };
+  if (caso === 'rango1' || caso === 'bronce') return { nombre: 'Carlos Díaz', sellos: 2, nivel: 'Cara conocida', rango: rango(1, 12), referido: 'RC4RL9', desde: '2026-10-02', ultimaVisita: '2026-12-01',
     historial: [{ fecha: '2026-12-01', producto: 'Stickers' }], premios, logros: [{ nombre: 'Primera compra', fecha: '2026-10-02' }] };
   if (caso === 'lista') return { nombre: 'Claudia Pérez', sellos: 11, nivel: 'Familia', rango: rango(3, 40), referido: 'RQ8ZK3', invitados: { suyos: 2, top: true }, desde: '2025-03-04', ultimaVisita: '2026-11-20',
     historial: [{ fecha: '2026-11-20', producto: 'Póster tipo Spotify' }, { fecha: '2026-10-02', producto: 'Carrete de fotos' }],
